@@ -10,22 +10,27 @@ from aiogram.utils.keyboard import InlineKeyboardBuilder
 from bot.plans import PLANS, PLAN_ORDER
 
 
+CHANNEL_URL = "https://t.me/OBSIDIAN_CHANNEL"
+
+
 def main_menu(is_admin: bool = False, has_sub: bool = False, webapp_url: str = "") -> InlineKeyboardMarkup:
     kb = InlineKeyboardBuilder()
     if webapp_url:
         kb.button(text="Открыть OBSIDIAN VPN", web_app=WebAppInfo(url=webapp_url))
+    kb.button(
+        text="💳 Продлить подписку" if has_sub else "💳 Оплатить подписку",
+        callback_data="buy",
+    )
     kb.button(text="🔑 Мои ключи", callback_data="keys")
-    if has_sub:
-        kb.button(text="🛒 Продлить", callback_data="buy")
-    else:
-        kb.button(text="🛒 Купить подписку", callback_data="buy")
+    kb.button(text="👥 Рефералы", callback_data="ref")
     kb.button(text="🎁 Пробный период", callback_data="trial")
-    kb.button(text="👥 Пригласить друга", callback_data="ref")
     kb.button(text="💬 Поддержка", callback_data="support")
+    kb.button(text="📣 Наш канал", url=CHANNEL_URL)
     kb.button(text="ℹ️ О сервисе", callback_data="about")
     if is_admin:
         kb.button(text="🛡 Админка", callback_data="admin")
-    kb.adjust(1, 2, 2, 2, 1) if webapp_url else kb.adjust(2, 2, 2, 1)
+    rows = ([1] if webapp_url else []) + [1, 1, 2, 2, 1] + ([1] if is_admin else [])
+    kb.adjust(*rows)
     return kb.as_markup()
 
 
