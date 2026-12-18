@@ -1,10 +1,11 @@
 from __future__ import annotations
 
 from html import escape
+from pathlib import Path
 
 from aiogram import F, Router
 from aiogram.filters import Command, CommandObject, CommandStart
-from aiogram.types import CallbackQuery, Message
+from aiogram.types import CallbackQuery, FSInputFile, Message
 
 from bot import texts
 from bot.db import db
@@ -13,6 +14,8 @@ from bot.texts import BANNED, WELCOME
 from bot.ui import edit, main_card
 
 router = Router(name="start")
+
+WELCOME_PHOTO = Path(__file__).resolve().parent.parent.parent / "assets" / "welcome.jpg"
 
 
 async def register(message: Message, payload: str | None = None) -> bool:
@@ -44,7 +47,12 @@ async def cmd_start(message: Message, command: CommandObject) -> None:
         return
     _text, kb = await main_card(message.from_user.id)
     welcome = WELCOME.format(name=escape(message.from_user.first_name or "друг"))
-    await message.answer(welcome, reply_markup=kb)
+    if WELCOME_PHOTO.is_file():
+        await message.answer_photo(
+            FSInputFile(WELCOME_PHOTO), caption=welcome, reply_markup=kb
+        )
+    else:
+        await message.answer(welcome, reply_markup=kb)
 
 
 @router.message(Command("menu"))

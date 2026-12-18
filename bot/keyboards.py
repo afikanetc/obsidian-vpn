@@ -10,7 +10,7 @@ from aiogram.utils.keyboard import InlineKeyboardBuilder
 from bot.plans import PLANS, PLAN_ORDER
 
 
-CHANNEL_URL = "https://t.me/OBSIDIAN_CHANNEL"
+CHANNEL_URL = "https://t.me/+6LYQmaMye_BlZWZi"
 
 
 def main_menu(is_admin: bool = False, has_sub: bool = False, webapp_url: str = "") -> InlineKeyboardMarkup:
