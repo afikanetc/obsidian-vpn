@@ -60,6 +60,14 @@ async def cmd_help(message: Message) -> None:
     await message.answer(texts.ABOUT, reply_markup=about_kb())
 
 
+@router.message(Command("id"))
+async def cmd_id(message: Message) -> None:
+    """Показывает твой числовой Telegram ID — его вписывают в ADMIN_IDS."""
+    await message.answer(
+        f"🆔 Твой Telegram ID: <code>{message.from_user.id}</code>"
+    )
+
+
 @router.callback_query(F.data == "menu")
 async def back_to_menu(call: CallbackQuery) -> None:
     text, kb = await main_card(call.from_user.id)

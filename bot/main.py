@@ -24,6 +24,7 @@ COMMANDS = [
     BotCommand(command="menu", description="Меню"),
     BotCommand(command="tariffs", description="Тарифы без мини-приложения"),
     BotCommand(command="help", description="О сервисе"),
+    BotCommand(command="id", description="Мой Telegram ID"),
 ]
 
 ERROR_TEXT = (
