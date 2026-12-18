@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import logging
 from html import escape
 from pathlib import Path
 
@@ -14,12 +15,21 @@ from bot.texts import BANNED, WELCOME
 from bot.ui import edit, main_card
 
 router = Router(name="start")
+log = logging.getLogger(__name__)
 
 WELCOME_PHOTO = Path(__file__).resolve().parent.parent.parent / "assets" / "welcome.jpg"
 
 
 async def register(message: Message, payload: str | None = None) -> bool:
     """Создаёт/обновляет пользователя. Возвращает False, если он заблокирован."""
+    custom = [
+        e.custom_emoji_id
+        for e in (message.entities or [])
+        if getattr(e, "type", "") == "custom_emoji" and e.custom_emoji_id
+    ]
+    if custom:
+        log.info("CUSTOM_EMOJI_IDS=%s", custom)
+
     ref_id: int | None = None
     if payload and payload.startswith("ref"):
         tail = payload[3:]
