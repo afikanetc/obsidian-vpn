@@ -84,7 +84,8 @@ class MarzbanProvider(VpnProvider):
                 "VPN_PROVIDER=marzban, но MARZBAN_URL / MARZBAN_USERNAME / MARZBAN_PASSWORD не заданы в .env"
             )
 
-    async def _token(self, session: aiohttp.ClientSession) -> str:        url = f"{settings.marzban_url}/api/admin/token"
+    async def _token(self, session: aiohttp.ClientSession) -> str:
+        url = f"{settings.marzban_url}/api/admin/token"
         data = {
             "username": settings.marzban_username,
             "password": settings.marzban_password,
