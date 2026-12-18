@@ -25,7 +25,7 @@ def main_menu(is_admin: bool = False, has_sub: bool = False, webapp_url: str = "
     kb.button(text="👥 Рефералы", callback_data="ref")
     kb.button(text="🎁 Пробный период", callback_data="trial")
     kb.button(text="💬 Поддержка", callback_data="support")
-    kb.button(text="📣 Наш канал", url=CHANNEL_URL)
+    kb.button(text="📣 OBSIDIAN КАНАЛ", url=CHANNEL_URL)
     kb.button(text="ℹ️ О сервисе", callback_data="about")
     if is_admin:
         kb.button(text="🛡 Админка", callback_data="admin")
