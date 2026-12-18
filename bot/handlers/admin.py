@@ -178,7 +178,7 @@ async def cmd_post(message: Message, command: CommandObject, bot: Bot) -> None:
         "Нажми «Оформить подписку» — тарифы откроются внутри Telegram."
     )
     try:
-        await bot.send_message(target, text, reply_markup=tariffs_post(settings.webapp_url))
+        sent = await bot.send_message(target, text, reply_markup=tariffs_post(settings.webapp_url))
     except TelegramAPIError as e:
         await message.answer(
             "Не получилось отправить.\n"
@@ -186,4 +186,10 @@ async def cmd_post(message: Message, command: CommandObject, bot: Bot) -> None:
             f"<code>{e}</code>"
         )
         return
-    await message.answer("Пост с тарифами отправлен.")
+    try:
+        await bot.pin_chat_message(
+            chat_id=sent.chat.id, message_id=sent.message_id, disable_notification=True
+        )
+    except TelegramAPIError:
+        pass
+    await message.answer("Пост с тарифами отправлен и закреплён.")

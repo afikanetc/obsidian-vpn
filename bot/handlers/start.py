@@ -39,7 +39,7 @@ async def register(message: Message, payload: str | None = None) -> bool:
 
 
 @router.message(CommandStart())
-async def cmd_start(message: Message, command: CommandObject) -> None:
+async def cmd_start(message: Message, command: CommandObject, bot: Bot) -> None:
     if not await register(message, command.args):
         return
     if (command.args or "").strip().lower() in {"tariffs", "buy", "plans"}:
@@ -48,11 +48,17 @@ async def cmd_start(message: Message, command: CommandObject) -> None:
     _text, kb = await main_card(message.from_user.id)
     welcome = WELCOME.format(name=escape(message.from_user.first_name or "друг"))
     if WELCOME_PHOTO.is_file():
-        await message.answer_photo(
+        sent = await message.answer_photo(
             FSInputFile(WELCOME_PHOTO), caption=welcome, reply_markup=kb
         )
     else:
-        await message.answer(welcome, reply_markup=kb)
+        sent = await message.answer(welcome, reply_markup=kb)
+    try:
+        await bot.pin_chat_message(
+            chat_id=sent.chat.id, message_id=sent.message_id, disable_notification=True
+        )
+    except Exception:
+        pass
 
 
 @router.message(Command("menu"))
