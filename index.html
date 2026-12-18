@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <title>OBSIDIAN VPN</title>
+  <link rel="preload" href="assets/fonts/Manrope-VF.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="stylesheet" href="assets/app.css" />
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="assets/app.js" defer></script>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+</head>
+<body>
+  <div class="star-matrix" aria-hidden="true">
+    <span class="star-layer star-dust"></span>
+    <span class="star-layer star-far"></span>
+    <span class="star-layer star-near"></span>
+    <span class="star-comet"></span>
+  </div>
+
+  <!-- ═══ ЗАСТАВКА OBSIDIAN — кристалл и платиновое имя ═══ -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro-glow"></div>
+    <div class="intro-lines" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+    <div class="intro-title">
+      <svg class="intro-crystal" aria-hidden="true"><use href="#i-crystal"></use></svg>
+      <span class="intro-kicker">PREMIUM VPN</span>
+      <h1>OBSIDIAN</h1>
+      <i class="intro-rule"></i>
+      <span class="intro-slogan">Создан, чтобы разрушать ограничения.</span>
+    </div>
+  </div>
+
+  <!-- иконки Phosphor duotone (MIT) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-dash" viewBox="0 0 256 256"><path fill="currentColor" d="M216,120v96H152V152H104v64H40V120a8,8,0,0,1,2.34-5.66l80-80a8,8,0,0,1,11.32,0l80,80A8,8,0,0,1,216,120Z" opacity="0.2"/><path fill="currentColor" d="M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z"/></symbol>
+    <symbol id="i-plans" viewBox="0 0 256 256"><path fill="currentColor" d="M237.66,153,153,237.66a8,8,0,0,1-11.31,0L42.34,138.34A8,8,0,0,1,40,132.69V40h92.69a8,8,0,0,1,5.65,2.34l99.32,99.32A8,8,0,0,1,237.66,153Z" opacity="0.2"/><path fill="currentColor" d="M243.31,136,144,36.69A15.86,15.86,0,0,0,132.69,32H40a8,8,0,0,0-8,8v92.69A15.86,15.86,0,0,0,36.69,144L136,243.31a16,16,0,0,0,22.63,0l84.68-84.68a16,16,0,0,0,0-22.63Zm-96,96L48,132.69V48h84.69L232,147.31ZM96,84A12,12,0,1,1,84,72,12,12,0,0,1,96,84Z"/></symbol>
+    <symbol id="i-friends" viewBox="0 0 256 256"><path fill="currentColor" d="M168,144a40,40,0,1,1-40-40A40,40,0,0,1,168,144ZM64,56A32,32,0,1,0,96,88,32,32,0,0,0,64,56Zm128,0a32,32,0,1,0,32,32A32,32,0,0,0,192,56Z" opacity="0.2"/><path fill="currentColor" d="M244.8,150.4a8,8,0,0,1-11.2-1.6A51.6,51.6,0,0,0,192,128a8,8,0,0,1,0-16,24,24,0,1,0-23.24-30,8,8,0,1,1-15.5-4A40,40,0,1,1,219,117.51a67.94,67.94,0,0,1,27.43,21.68A8,8,0,0,1,244.8,150.4ZM190.92,212a8,8,0,1,1-13.85,8,57,57,0,0,0-98.15,0,8,8,0,1,1-13.84-8,72.06,72.06,0,0,1,33.74-29.92,48,48,0,1,1,58.36,0A72.06,72.06,0,0,1,190.92,212ZM128,176a32,32,0,1,0-32-32A32,32,0,0,0,128,176ZM72,120a8,8,0,0,0-8-8A24,24,0,1,1,87.24,82a8,8,0,1,0,15.5-4A40,40,0,1,0,37,117.51,67.94,67.94,0,0,0,9.6,139.19a8,8,0,1,0,12.8,9.61A51.6,51.6,0,0,1,64,128,8,8,0,0,0,72,120Z"/></symbol>
+    <symbol id="i-support" viewBox="0 0 256 256"><path fill="currentColor" d="M195.88,195.88l-39.6-39.6a40,40,0,0,0,0-56.56l39.6-39.6A96,96,0,0,1,195.88,195.88ZM60.12,60.12a96,96,0,0,0,0,135.76l39.6-39.6a40,40,0,0,1,0-56.56Z" opacity="0.2"/><path fill="currentColor" d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm39.1,131.79a47.84,47.84,0,0,0,0-55.58l28.5-28.49a87.83,87.83,0,0,1,0,112.56ZM96,128a32,32,0,1,1,32,32A32,32,0,0,1,96,128Zm88.28-67.6L155.79,88.9a47.84,47.84,0,0,0-55.58,0L71.72,60.4a87.83,87.83,0,0,1,112.56,0ZM60.4,71.72l28.5,28.49a47.84,47.84,0,0,0,0,55.58L60.4,184.28a87.83,87.83,0,0,1,0-112.56ZM71.72,195.6l28.49-28.5a47.84,47.84,0,0,0,55.58,0l28.49,28.5a87.83,87.83,0,0,1-112.56,0Z"/></symbol>
+    <symbol id="i-key" viewBox="0 0 256 256"><path fill="currentColor" d="M232,98.36C230.73,136.92,198.67,168,160.09,168a71.68,71.68,0,0,1-26.92-5.17h0L120,176H96v24H72v24H40a8,8,0,0,1-8-8V187.31a8,8,0,0,1,2.34-5.65l58.83-58.83h0A71.68,71.68,0,0,1,88,95.91c0-38.58,31.08-70.64,69.64-71.87A72,72,0,0,1,232,98.36Z" opacity="0.2"/><path fill="currentColor" d="M216.57,39.43A80,80,0,0,0,83.91,120.78L28.69,176A15.86,15.86,0,0,0,24,187.31V216a16,16,0,0,0,16,16H72a8,8,0,0,0,8-8V208H96a8,8,0,0,0,8-8V184h16a8,8,0,0,0,5.66-2.34l9.56-9.57A79.73,79.73,0,0,0,160,176h.1A80,80,0,0,0,216.57,39.43ZM224,98.1c-1.09,34.09-29.75,61.86-63.89,61.9H160a63.7,63.7,0,0,1-23.65-4.51,8,8,0,0,0-8.84,1.68L116.69,168H96a8,8,0,0,0-8,8v16H72a8,8,0,0,0-8,8v16H40V187.31l58.83-58.82a8,8,0,0,0,1.68-8.84A63.72,63.72,0,0,1,96,95.92c0-34.14,27.81-62.8,61.9-63.89A64,64,0,0,1,224,98.1ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 256 256"><path fill="currentColor" d="M208,128v72a8,8,0,0,1-8,8H56a8,8,0,0,1-8-8V128Z" opacity="0.2"/><path fill="currentColor" d="M216,72H180.92c.39-.33.79-.65,1.17-1A29.53,29.53,0,0,0,192,49.57,32.62,32.62,0,0,0,158.44,16,29.53,29.53,0,0,0,137,25.91a54.94,54.94,0,0,0-9,14.48,54.94,54.94,0,0,0-9-14.48A29.53,29.53,0,0,0,97.56,16,32.62,32.62,0,0,0,64,49.57,29.53,29.53,0,0,0,73.91,71c.38.33.78.65,1.17,1H40A16,16,0,0,0,24,88v32a16,16,0,0,0,16,16v64a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V136a16,16,0,0,0,16-16V88A16,16,0,0,0,216,72ZM149,36.51a13.69,13.69,0,0,1,10-4.5h.49A16.62,16.62,0,0,1,176,49.08a13.69,13.69,0,0,1-4.5,10c-9.49,8.4-25.24,11.36-35,12.4C137.7,60.89,141,45.5,149,36.51Zm-64.09.36A16.63,16.63,0,0,1,96.59,32h.49a13.69,13.69,0,0,1,10,4.5c8.39,9.48,11.35,25.2,12.39,34.92-9.72-1-25.44-4-34.92-12.39a13.69,13.69,0,0,1-4.5-10A16.6,16.6,0,0,1,84.87,36.87ZM40,88h80v32H40Zm16,48h64v64H56Zm144,64H136V136h64Zm16-80H136V88h80v32Z"/></symbol>
+    <symbol id="i-crown" viewBox="0 0 256 256"><path fill="currentColor" d="M216.71,99.73l-15.6,93.59a8,8,0,0,1-7.89,6.68H62.78a8,8,0,0,1-7.89-6.68L39.29,99.73l.08,0a19.82,19.82,0,0,0,9.22-4.16h0L88,144l32-73.65h0a20,20,0,0,0,15.92,0h0L168,144l39.39-48.48h0a19.82,19.82,0,0,0,9.22,4.16Z" opacity="0.2"/><path fill="currentColor" d="M248,80a28,28,0,1,0-51.12,15.77l-26.79,33L146,73.4a28,28,0,1,0-36.06,0L85.91,128.74l-26.79-33a28,28,0,1,0-26.6,12L47,194.63A16,16,0,0,0,62.78,208H193.22A16,16,0,0,0,209,194.63l14.47-86.85A28,28,0,0,0,248,80ZM128,40a12,12,0,1,1-12,12A12,12,0,0,1,128,40ZM24,80A12,12,0,1,1,36,92,12,12,0,0,1,24,80ZM193.22,192H62.78L48.86,108.52,81.79,149A8,8,0,0,0,88,152a7.83,7.83,0,0,0,1.08-.07,8,8,0,0,0,6.26-4.74l29.3-67.4a27,27,0,0,0,6.72,0l29.3,67.4a8,8,0,0,0,6.26,4.74A7.83,7.83,0,0,0,168,152a8,8,0,0,0,6.21-3l32.93-40.52ZM220,92a12,12,0,1,1,12-12A12,12,0,0,1,220,92Z"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 256 256"><path fill="currentColor" d="M216,40V168H168V88H88V40Z" opacity="0.2"/><path fill="currentColor" d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 256 256"><path fill="currentColor" d="M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z" opacity="0.2"/><path fill="currentColor" d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 256 256"><path fill="currentColor" d="M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z" opacity="0.2"/><path fill="currentColor" d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm-8-80V80a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,172Z"/></symbol>
+    <symbol id="i-tab-check" viewBox="0 0 256 256"><path d="M46 134l46 46 118-118" fill="none" stroke="currentColor" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-tab-user" viewBox="0 0 256 256"><circle cx="128" cy="88" r="42" fill="none" stroke="currentColor" stroke-width="18"/><path d="M44 218a84 84 0 0 1 168 0" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round"/></symbol>
+    <symbol id="i-tab-dot" viewBox="0 0 256 256"><circle cx="128" cy="128" r="46" fill="currentColor"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 256 256"><path fill="currentColor" d="M200,64V80H176a16,16,0,0,0-16,16v80H40a16,16,0,0,1-16-16V64A16,16,0,0,1,40,48H184A16,16,0,0,1,200,64Z" opacity="0.2"/><path fill="currentColor" d="M224,72H208V64a24,24,0,0,0-24-24H40A24,24,0,0,0,16,64v96a24,24,0,0,0,24,24H152v8a24,24,0,0,0,24,24h48a24,24,0,0,0,24-24V96A24,24,0,0,0,224,72ZM40,168a8,8,0,0,1-8-8V64a8,8,0,0,1,8-8H184a8,8,0,0,1,8,8v8H176a24,24,0,0,0-24,24v72Zm192,24a8,8,0,0,1-8,8H176a8,8,0,0,1-8-8V96a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8Zm-96,16a8,8,0,0,1-8,8H88a8,8,0,0,1,0-16h40A8,8,0,0,1,136,208Zm80-96a8,8,0,0,1-8,8H192a8,8,0,0,1,0-16h16A8,8,0,0,1,216,112Z"/></symbol>
+    <symbol id="i-sound-on" viewBox="0 0 256 256"><path fill="currentColor" d="M80,88v80H32a8,8,0,0,1-8-8V96a8,8,0,0,1,8-8Z" opacity="0.2"/><path fill="currentColor" d="M155.51,24.81a8,8,0,0,0-8.42.88L77.25,80H32A16,16,0,0,0,16,96v64a16,16,0,0,0,16,16H77.25l69.84,54.31A8,8,0,0,0,160,224V32A8,8,0,0,0,155.51,24.81ZM32,96H72v64H32ZM144,207.64,88,164.09V91.91l56-43.55Zm54-106.08a40,40,0,0,1,0,52.88,8,8,0,0,1-12-10.58,24,24,0,0,0,0-31.72,8,8,0,0,1,12-10.58ZM248,128a79.9,79.9,0,0,1-20.37,53.34,8,8,0,0,1-11.92-10.67,64,64,0,0,0,0-85.33,8,8,0,1,1,11.92-10.67A79.83,79.83,0,0,1,248,128Z"/></symbol>
+    <symbol id="i-sound-off" viewBox="0 0 256 256"><path fill="currentColor" d="M80,88v80H32a8,8,0,0,1-8-8V96a8,8,0,0,1,8-8Z" opacity="0.2"/><path fill="currentColor" d="M53.92,34.62A8,8,0,1,0,42.08,45.38L73.55,80H32A16,16,0,0,0,16,96v64a16,16,0,0,0,16,16H77.25l69.84,54.31A8,8,0,0,0,160,224V175.09l42.08,46.29a8,8,0,1,0,11.84-10.76ZM32,96H72v64H32ZM144,207.64,88,164.09V95.89l56,61.6Zm42-63.77a24,24,0,0,0,0-31.72,8,8,0,1,1,12-10.57,40,40,0,0,1,0,52.88,8,8,0,0,1-12-10.59Zm-80.16-76a8,8,0,0,1,1.4-11.23l39.85-31A8,8,0,0,1,160,32v74.83a8,8,0,0,1-16,0V48.36l-26.94,21A8,8,0,0,1,105.84,67.91ZM248,128a79.9,79.9,0,0,1-20.37,53.34,8,8,0,0,1-11.92-10.67,64,64,0,0,0,0-85.33,8,8,0,1,1,11.92-10.67A79.83,79.83,0,0,1,248,128Z"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 256 256"><path fill="currentColor" d="M227.89,147.89A96,96,0,1,1,108.11,28.11,96.09,96.09,0,0,0,227.89,147.89Z" opacity="0.2"/><path fill="currentColor" d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 256 256"><path fill="currentColor" d="M184,128a56,56,0,1,1-56-56A56,56,0,0,1,184,128Z" opacity="0.2"/><path fill="currentColor" d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 256 256"><path fill="currentColor" d="M216,56v56c0,96-88,120-88,120S40,208,40,112V56a8,8,0,0,1,8-8H208A8,8,0,0,1,216,56Z" opacity="0.2"/><path fill="currentColor" d="M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm0,72c0,37.07-13.66,67.16-40.6,89.42A129.3,129.3,0,0,1,128,223.62a128.25,128.25,0,0,1-38.92-21.81C61.82,179.51,48,149.3,48,112l0-56,160,0ZM82.34,141.66a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32l-56,56a8,8,0,0,1-11.32,0Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 256 256"><path fill="currentColor" d="M216,128l-72,72V56Z" opacity="0.2"/><path fill="currentColor" d="M221.66,122.34l-72-72A8,8,0,0,0,136,56v64H40a8,8,0,0,0,0,16h96v64a8,8,0,0,0,13.66,5.66l72-72A8,8,0,0,0,221.66,122.34ZM152,180.69V75.31L204.69,128Z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 256 256"><path fill="currentColor" d="M224,128A96,96,0,0,1,79.93,211.11h0L42.54,223.58a8,8,0,0,1-10.12-10.12l12.47-37.39h0A96,96,0,1,1,224,128Z" opacity="0.2"/><path fill="currentColor" d="M128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.87,0,0,1-44.06-11.81,8,8,0,0,0-4-1.08,7.85,7.85,0,0,0-2.53.42L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Zm40-104a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,112Zm0,32a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,144Z"/></symbol>
+    <symbol id="i-home-devices" viewBox="0 0 24 24"><path d="M12 15H4.5A1.5 1.5 0 0 1 3 13.5v-7A1.5 1.5 0 0 1 4.5 5h11A1.5 1.5 0 0 1 17 6.5V8M2 18h10"/><rect x="15" y="10" width="6" height="10" rx="1.5"/></symbol>
+    <symbol id="i-home-time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5l3 1.75"/></symbol>
+    <symbol id="i-home-location" viewBox="0 0 24 24"><path d="M18.5 10c0 4.25-6.5 9.5-6.5 9.5S5.5 14.25 5.5 10a6.5 6.5 0 1 1 13 0Z"/><circle cx="12" cy="10" r="2"/></symbol>
+    <symbol id="i-home-key" viewBox="0 0 24 24"><path d="M14.5 4a5.5 5.5 0 0 0-5.1 7.55L4 17v3h3v-2h2v-2l2.45-2.4A5.5 5.5 0 1 0 14.5 4Z"/><circle cx="16" cy="8" r=".75"/></symbol>
+    <symbol id="i-home-renew" viewBox="0 0 24 24"><path d="M19 9a7.5 7.5 0 0 0-12.85-2L4 9m0-4v4h4m-3 6a7.5 7.5 0 0 0 12.85 2L20 15m0 4v-4h-4"/></symbol>
+    <symbol id="i-home-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <defs>
+      <linearGradient id="nfA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7F9FB"/><stop offset=".5" stop-color="#B9C2CB"/><stop offset="1" stop-color="#6F7A86"/></linearGradient>
+      <linearGradient id="nfD" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A646F"/><stop offset=".6" stop-color="#262D35"/><stop offset="1" stop-color="#0B0D10"/></linearGradient>
+    </defs>
+    <symbol id="i-nav-home" viewBox="0 0 24 24">
+      <path d="M12 2.8 3.2 9.6H12Z" fill="url(#nfA)"/>
+      <path d="M12 2.8 20.8 9.6H12Z" fill="url(#nfD)"/>
+      <path d="M3.2 9.6 4.8 20.4H9.6V14.4H12V9.6Z" fill="url(#nfD)"/>
+      <path d="M20.8 9.6 19.2 20.4H14.4V14.4H12V9.6Z" fill="url(#nfA)"/>
+    </symbol>
+    <symbol id="i-nav-plans" viewBox="0 0 24 24">
+      <path d="M8.2 3.6h7.6l4.6 5.6L12 21 3.6 9.2Z" fill="url(#nfD)" stroke="url(#nfA)" stroke-width=".9" stroke-linejoin="round"/>
+      <path d="M3.6 9.2h16.8M8.2 3.6 12 9.2l3.8-5.6M12 9.2V21" fill="none" stroke="url(#nfA)" stroke-width=".7" opacity=".7"/>
+    </symbol>
+    <symbol id="i-nav-friends" viewBox="0 0 24 24">
+      <circle cx="8.6" cy="8.6" r="4" fill="url(#nfD)" stroke="url(#nfA)" stroke-width=".9"/>
+      <circle cx="15.8" cy="9.4" r="3.4" fill="url(#nfD)" stroke="url(#nfA)" stroke-width=".9"/>
+      <path d="M3.2 20.2c.6-3.4 2.9-5.4 5.4-5.4s4.8 2 5.4 5.4M12.6 15.2c2.6-.4 4.6 1.4 5.2 5" fill="none" stroke="url(#nfA)" stroke-width=".9" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-nav-help" viewBox="0 0 24 24">
+      <path d="M12 2.6 21.4 12 12 21.4 2.6 12Z" fill="url(#nfD)" stroke="url(#nfA)" stroke-width=".9" stroke-linejoin="round"/>
+      <path d="M9.6 9.6a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.4v.4" fill="none" stroke="url(#nfA)" stroke-width="1.1" stroke-linecap="round"/>
+      <circle cx="12" cy="16.4" r=".9" fill="url(#nfA)"/>
+    </symbol>
+    <symbol id="i-crystal" viewBox="0 0 96 96">
+      <defs>
+        <linearGradient id="c1" x1="0" y1="0" x2=".65" y2="1"><stop stop-color="#4A535D"/><stop offset=".55" stop-color="#262D35"/><stop offset="1" stop-color="#0B0D10"/></linearGradient>
+        <linearGradient id="c2" x1="1" y1="0" x2="0" y2="1"><stop stop-color="#5A646F"/><stop offset=".5" stop-color="#333C45"/><stop offset="1" stop-color="#121519"/></linearGradient>
+        <linearGradient id="c3" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#1C2228"/><stop offset="1" stop-color="#000000"/></linearGradient>
+        <linearGradient id="c4" x1="1" y1="0" x2="0" y2="0"><stop stop-color="#343D47"/><stop offset="1" stop-color="#0B0D10"/></linearGradient>
+        <linearGradient id="c5" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#171C22"/><stop offset="1" stop-color="#000000"/></linearGradient>
+        <linearGradient id="c6" x1="1" y1="0" x2=".2" y2="1"><stop stop-color="#2A323B"/><stop offset="1" stop-color="#080A0D"/></linearGradient>
+        <linearGradient id="ce" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F7F9FB"/><stop offset=".45" stop-color="#C6CCD2"/><stop offset="1" stop-color="#6F7A86"/></linearGradient>
+        <radialGradient id="cc" cx=".5" cy=".5" r=".5"><stop stop-color="#FFFFFF" stop-opacity=".9"/><stop offset=".5" stop-color="#C6CCD2" stop-opacity=".35"/><stop offset="1" stop-color="#C6CCD2" stop-opacity="0"/></radialGradient>
+      </defs>
+      <g stroke="url(#ce)" stroke-opacity=".62" stroke-width=".9" stroke-linejoin="round">
+        <path d="M48 6 33 26 48 42Z" fill="url(#c1)"/>
+        <path d="M48 6 63 26 48 42Z" fill="url(#c2)"/>
+        <path d="M33 26 18 45 48 42Z" fill="url(#c3)"/>
+        <path d="M63 26 78 45 48 42Z" fill="url(#c4)"/>
+        <path d="M18 45 48 42 48 90Z" fill="url(#c5)"/>
+        <path d="M78 45 48 42 48 90Z" fill="url(#c6)"/>
+      </g>
+      <circle cx="48" cy="42" r="15" fill="url(#cc)"/>
+      <path d="M48 9V87" stroke="#E6E9ED" stroke-opacity=".35" stroke-width=".9"/>
+      <path d="M35 26 48 42 63 26" fill="none" stroke="#F7F9FB" stroke-opacity=".45" stroke-width=".9"/>
+      <path d="M48 6 78 45 48 90 18 45Z" fill="none" stroke="url(#ce)" stroke-opacity=".9" stroke-width="1.1" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-ring"><svg class="brand-crystal" aria-hidden="true"><use href="#i-crystal"></use></svg></span>
+      <div class="brand-text">
+        <div class="brand-name">OBSIDIAN</div>
+        <div class="brand-sub">PREMIUM VPN</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="sound-btn" id="sound-btn" aria-label="Звуки" aria-pressed="false">
+        <svg class="ico"><use href="#i-sound-off" id="sound-use"></use></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="views">
+
+    <!-- ══ 1. ГЛАВНАЯ ══ -->
+    <section class="view is-active" id="view-home">
+      <div class="home-greeting">
+        <h1 class="home-hello">
+          <span id="home-hello">Здравствуйте,</span>
+          <strong class="home-name" id="welcome-name">Альфред</strong>
+        </h1>
+      </div>
+
+      <section class="card status" aria-labelledby="hero-title" data-state="loading">
+        <div class="status-intro">
+          <span class="status-emblem" aria-hidden="true"><svg class="ico"><use href="#i-crystal"></use></svg></span>
+          <div class="status-copy">
+            <span class="status-badge" id="sub-badge">Проверяем статус</span>
+            <h2 id="hero-title">PREMIUM · 6 месяцев</h2>
+            <p class="hero-sub" id="hero-sub">Загружаем данные подписки…</p>
+          </div>
+        </div>
+        <div class="subscription-stats" aria-label="Параметры подписки">
+          <div class="subscription-metric" data-active-only hidden>
+            <svg class="home-line-icon" aria-hidden="true"><use href="#i-home-devices"></use></svg>
+            <span>Устройства</span><b id="sub-devices">—</b>
+          </div>
+          <div class="subscription-metric" data-active-only hidden>
+            <svg class="home-line-icon" aria-hidden="true"><use href="#i-home-time"></use></svg>
+            <span>Осталось</span><b id="sub-until">—</b>
+          </div>
+          <div class="subscription-metric" data-active-only hidden>
+            <svg class="home-line-icon" aria-hidden="true"><use href="#i-home-location"></use></svg>
+            <span>Локация</span><b>AMS</b>
+          </div>
+          <div class="subscription-empty" data-inactive-only hidden><span>В базовом тарифе</span><b>2 устройства</b></div>
+        </div>
+        <span class="sr-only" id="sub-access">—</span>
+        <div class="status-actions">
+          <button class="status-action" type="button" id="cta-key" hidden>
+            <svg class="home-line-icon" aria-hidden="true"><use href="#i-home-key"></use></svg>
+            <span>Мой ключ</span>
+            <svg class="home-line-icon status-chevron" aria-hidden="true"><use href="#i-home-chevron"></use></svg>
+          </button>
+          <button class="status-action" type="button" id="cta-renew" hidden>
+            <svg class="home-line-icon" aria-hidden="true"><use href="#i-home-renew"></use></svg>
+            <span id="cta-renew-label">Посмотреть тарифы</span>
+            <svg class="home-line-icon status-chevron" aria-hidden="true"><use href="#i-home-chevron"></use></svg>
+          </button>
+          <button class="status-action" type="button" id="cta-retry" hidden>
+            <svg class="home-line-icon" aria-hidden="true"><use href="#i-home-renew"></use></svg>
+            <span>Обновить статус</span>
+          </button>
+        </div>
+      </section>
+
+      <div class="section-title">Последние события</div>
+      <div class="card events" id="events"><div class="empty">Событий пока нет</div></div>
+      <p class="status-note" id="preview-note" hidden>Режим просмотра. Покупка подписки доступна в Telegram.</p>
+    </section>
+
+    <!-- ══ 2. ТАРИФЫ ══ -->
+    <section class="view" id="view-plans">
+      <h1 class="greet">Тарифы</h1>
+      <p class="greet-sub">Крутите круг — срок и цена сменяются.</p>
+
+      <div class="wheel" id="wheel" role="group" aria-label="Выбор тарифа">
+        <div class="wheel-rim" aria-hidden="true"></div>
+        <div class="wheel-pointer" aria-hidden="true"></div>
+        <div class="wheel-hub" aria-hidden="true"><svg><use href="#i-crystal"></use></svg></div>
+        <div class="wheel-orbit" id="plans"></div>
+      </div>
+      <p class="wheel-hint">Крутите круг · тап по тарифу</p>
+
+      <div class="card devices-pick">
+        <div class="pick-head"><span>В стоимость включено 2 устройства</span><b id="pick-label">2</b></div>
+        <p class="pick-note">Дополнительные устройства оплачиваются за весь выбранный срок.</p>
+        <div class="pick-row" id="pick-row"></div>
+      </div>
+
+      <div class="card total-card">
+        <div class="total-row total"><span>Итого</span><b id="sum-total">—</b></div>
+        <div class="total-row"><span>В месяц</span><b id="sum-per-month">—</b></div>
+        <div class="total-row"><span>Доп. устройства</span><b id="sum-extra">0 ₽</b></div>
+        <div class="total-row saving" id="sum-saving-row"><span>Экономия</span><b id="sum-saving">—</b></div>
+      </div>
+
+      <button class="btn-primary" id="cta-buy"><svg class="ico"><use href="#i-crown"></use></svg>Оплатить <span id="pay-stars">—</span>&nbsp;Stars</button>
+      <p class="hint">Сумму считает сервер. В счёте Telegram будет та же цена.</p>
+    </section>
+
+    <!-- ══ 3. ДРУЗЬЯ ══ -->
+    <section class="view" id="view-friends">
+      <h1 class="greet">OBSIDIAN <b>REWARDS</b></h1>
+      <p class="greet-sub">Приглашайте друзей и получайте дни VPN. Награда: 7 дней за каждого друга.</p>
+
+      <div class="card reward-card">
+        <div class="reward-top"><span class="tag">+7 дней</span><b>За каждого друга</b></div>
+        <div class="ref-link mono" id="ref-link">—</div>
+        <div class="reward-actions">
+          <button class="btn-primary" id="btn-invite"><svg class="ico"><use href="#i-gift"></use></svg>Пригласить друга</button>
+          <button class="btn-mini wide" id="btn-copy-ref"><svg class="ico"><use href="#i-copy"></use></svg>Скопировать ссылку</button>
+        </div>
+      </div>
+
+      <div class="section-title">Как это работает</div>
+      <div class="card steps">
+        <div class="step"><b>1</b><span>Поделитесь своей ссылкой</span></div>
+        <div class="step"><b>2</b><span>Друг регистрируется и покупает подписку</span></div>
+        <div class="step"><b>3</b><span>Вы получаете 7 дней VPN</span></div>
+      </div>
+      <div class="card note">Награда начисляется один раз за каждого друга. Саморефералы и повторные регистрации не считаются.</div>
+
+      <div class="section-title">Статистика</div>
+      <div class="card stats" id="ref-stats"></div>
+
+      <div class="section-title">История начислений</div>
+      <div class="card" id="ref-history"><div class="empty">Начислений пока нет</div></div>
+
+      <section class="partners" aria-labelledby="partners-title">
+        <div class="partner-hero">
+          <svg class="partner-signal" viewBox="0 0 180 140" fill="none" aria-hidden="true">
+            <path d="M14 101h25l14-24 16 42 21-78 19 61 13-30 10 19h40M27 23h130v100H27zM27 53h130M27 93h130M62 23v100M92 23v100M122 23v100" stroke="currentColor" opacity=".24"/>
+            <circle cx="119" cy="58" r="32" stroke="currentColor"/><circle cx="119" cy="58" r="43" stroke="currentColor" opacity=".28"/>
+            <path d="m112 45 20 13-20 13z" fill="currentColor"/><circle cx="152" cy="30" r="3" fill="currentColor"/>
+          </svg>
+          <span class="partners-tag"><i></i> OBSIDIAN PARTNERS</span>
+          <h2 id="partners-title">Привилегии<br>для авторов</h2>
+          <p>Стримите или ведёте канал? Расскажите о своей площадке и предложите формат сотрудничества.</p>
+        </div>
+        <ul class="partner-platforms" aria-label="Площадки"><li>Twitch</li><li>Kick</li><li>YouTube</li><li>TikTok</li><li>Telegram</li><li>Instagram</li></ul>
+        <dl class="partner-list">
+          <div><dt>Для вашей аудитории</dt><dd>Обсудим персональный промокод или предложение для подписчиков.</dd></div>
+          <div><dt>Для вашего канала</dt><dd>Подберём формат интеграции и согласуем условия отдельно.</dd></div>
+        </dl>
+        <p id="partner-status" class="partner-status" role="status">Заявка не отправлена</p>
+        <button class="btn-primary" id="btn-partner"><span id="partner-action-label">Подать заявку</span><svg class="ico cta-arrow" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+      </section>
+    </section>
+
+    <!-- ══ 4. ПОМОЩЬ ══ -->
+    <section class="view" id="view-help">
+      <h1 class="greet">Помощь</h1>
+      <p class="greet-sub">Проверка подписки, инструкции и поддержка.</p>
+
+      <button class="btn-primary big-check" id="btn-diagnose"><svg class="ico"><use href="#i-shield"></use></svg>ПРОВЕРИТЬ VPN</button>
+      <div class="card diag" id="diag" hidden></div>
+
+      <button class="btn-secondary" id="btn-ticket"><svg class="ico"><use href="#i-chat"></use></svg>Написать в поддержку</button>
+
+      <div class="section-title">Устройства</div>
+      <div class="devices" id="devices"></div>
+
+      <div class="section-title">Инструкции</div>
+      <div class="help-grid">
+        <button class="tile" data-help="happ"><svg class="ico"><use href="#i-shield"></use></svg><b>Happ</b></button>
+        <button class="tile" data-help="incy"><svg class="ico"><use href="#i-key"></use></svg><b>INCY</b></button>
+        <button class="tile" data-help="iphone"><svg class="ico"><use href="#i-phone"></use></svg><b>iPhone</b></button>
+        <button class="tile" data-help="android"><svg class="ico"><use href="#i-phone"></use></svg><b>Android</b></button>
+        <button class="tile" data-help="desktop"><svg class="ico"><use href="#i-phone"></use></svg><b>Windows и macOS</b></button>
+        <button class="tile" data-help="connect"><svg class="ico"><use href="#i-warn"></use></svg><b>Не подключается</b></button>
+      </div>
+
+      <div class="section-title">Мои обращения</div>
+      <div class="card" id="tickets"><div class="empty">Обращений пока нет</div></div>
+
+      <div class="section-title">Частые вопросы</div>
+      <div class="card acc" id="faq"></div>
+    </section>
+
+  </main>
+
+  <nav class="tabbar-frame" aria-label="Разделы">
+    <span class="tab-rule" aria-hidden="true"></span>
+    <button class="tab is-active" data-tab="home" aria-label="Главная">
+      <svg class="tab-ico" aria-hidden="true"><use href="#i-nav-home"></use></svg><span class="tab-label">Главная</span>
+    </button>
+    <button class="tab" data-tab="plans" aria-label="Тарифы">
+      <svg class="tab-ico" aria-hidden="true"><use href="#i-nav-plans"></use></svg><span class="tab-label">Тарифы</span>
+    </button>
+    <button class="tab" data-tab="friends" aria-label="Друзья">
+      <svg class="tab-ico" aria-hidden="true"><use href="#i-nav-friends"></use></svg><span class="tab-label">Друзья</span>
+    </button>
+    <button class="tab" data-tab="help" aria-label="Помощь">
+      <svg class="tab-ico" aria-hidden="true"><use href="#i-nav-help"></use></svg><span class="tab-label">Помощь</span>
+    </button>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="sheet" id="sheet" hidden>
+    <div class="sheet-body" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+      <h3 id="sheet-title"></h3>
+      <div class="sheet-text" id="sheet-text"></div>
+      <div class="sheet-actions" id="sheet-actions">
+        <button class="btn-mini wide" id="sheet-close">Закрыть</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

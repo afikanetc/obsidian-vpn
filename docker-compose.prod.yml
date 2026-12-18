@@ -1,0 +1,32 @@
+services:
+  vpn-bot:
+    build:
+      context: .
+      dockerfile: Dockerfile.bot
+    container_name: vpn-bot
+    restart: unless-stopped
+    env_file: .env
+    expose:
+      - "8080"
+    volumes:
+      - ./data:/app/data
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: vpn-caddy
+    restart: unless-stopped
+    depends_on:
+      - vpn-bot
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:

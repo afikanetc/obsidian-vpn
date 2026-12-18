@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#080A0D" />
+  <title>OBSIDIAN — Brand Kit</title>
+  <link rel="stylesheet" href="assets/brand-kit.css" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <script src="assets/brand-kit.js" defer></script>
+</head>
+<body>
+
+  <header class="bk-top">
+    <div class="bk-brand">
+      <img src="apple-touch-icon.png" width="34" height="34" alt="" />
+      <div>
+        <b>OBSIDIAN</b>
+        <small>Brand Kit · v3</small>
+      </div>
+    </div>
+    <div class="seg" role="group" aria-label="Тема оформления">
+      <button type="button" data-theme-set="dark" aria-pressed="true"><span data-icon="moon"></span>Тёмная</button>
+      <button type="button" data-theme-set="light" aria-pressed="false"><span data-icon="sun"></span>Светлая</button>
+    </div>
+  </header>
+
+  <main class="bk">
+
+    <!-- 1. Логотип -->
+    <section class="sec" aria-labelledby="s-logo">
+      <h2 id="s-logo">Логотип и орёл</h2>
+      <p class="lead">Четыре варианта подачи бренда. Слот справа — место для вашей оригинальной графики.</p>
+      <div class="logos">
+        <div class="logo-card">
+          <img class="emblem" src="apple-touch-icon.png" width="76" height="76" alt="Орёл OBSIDIAN" />
+          <small>Знак: орёл на тёмном фоне, золотой контур</small>
+        </div>
+        <div class="logo-card">
+          <div class="lockup">
+            <img src="apple-touch-icon.png" width="52" height="52" alt="" />
+            <div>
+              <b>OBSIDIAN</b>
+              <small>PREMIUM VPN</small>
+            </div>
+          </div>
+          <small>Горизонтальный: знак и название</small>
+        </div>
+        <div class="logo-card">
+          <div class="mono" aria-hidden="true">R</div>
+          <small>Монограмма для иконки и маленьких мест</small>
+        </div>
+        <div class="logo-card">
+          <div class="word">OBSIDIAN</div>
+          <small>Только название, платиновый градиент, разрядка 0.16em</small>
+        </div>
+        <div class="logo-card logo-card--slot">
+          <small>Место для вашей графики. Пришлите файл, встрою в этот слот без переделки остального.</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Цвет -->
+    <section class="sec" aria-labelledby="s-color">
+      <h2 id="s-color">Палитра 65 / 20 / 10 / 5</h2>
+      <p class="lead">Чёрный держит экран, бирюза ведёт интерфейс, золото только выделяет главное, белый дает текст и тонкие линии.</p>
+      <div class="split" role="img" aria-label="65 процентов чёрный, 20 бирюзовый, 10 золотой, 5 белый">
+        <i class="p65">65%</i><i class="p20">20%</i><i class="p10">10%</i><i class="p5">5%</i>
+      </div>
+      <div class="split-legend">
+        <span><b>Чёрный</b> #090B0D фон, карточки #0D1215</span>
+        <span><b>Бирюза</b> #0F5C63, акцент #7BE0E6</span>
+        <span><b>Золото</b> #B08D57, шампань #DCC199</span>
+        <span><b>Белый</b> #F0EEE9 текст и линии</span>
+      </div>
+      <div class="chips">
+        <div class="chip" style="background:#090B0D;color:#EDE7DC">#090B0D</div>
+        <div class="chip" style="background:#0F5C63;color:#EAFBFC">#0F5C63</div>
+        <div class="chip" style="background:#7BE0E6;color:#04110F">#7BE0E6</div>
+        <div class="chip" style="background:#B08D57;color:#14110A">#B08D57</div>
+      </div>
+    </section>
+
+    <!-- 3. Типографика -->
+    <section class="sec" aria-labelledby="s-type">
+      <h2 id="s-type">Типографика</h2>
+      <p class="lead">Два шрифта с разными ролями. Unbounded — характер и цифры, Manrope — текст и кнопки. Оба с кириллицей.</p>
+      <div class="card">
+        <div class="type-row">
+          <small>Display · Unbounded 700 · 38 / 1.05</small>
+          <p class="t-display">Быстрее ветра</p>
+        </div>
+        <div class="type-row">
+          <small>Заголовок · Unbounded 600 · 26 / 1.2</small>
+          <p class="t-h1">Тише тени</p>
+        </div>
+        <div class="type-row">
+          <small>Подзаголовок · Manrope 800 · 20 / 1.25</small>
+          <p class="t-h2">Оформить доступ</p>
+        </div>
+        <div class="type-row">
+          <small>Текст · Manrope 500 · 15 / 1.5</small>
+          <p class="t-body">Один ключ, два устройства в подписке. Дополнительные устройства добавляются за отдельную плату.</p>
+        </div>
+        <div class="type-row">
+          <small>Подпись · Manrope 600 · 12 / 1.4</small>
+          <p class="t-cap">Сумму считает сервер, в счёте Telegram будет та же цена.</p>
+        </div>
+        <div class="type-row">
+          <small>Число · Unbounded 600 · 34, табличные цифры</small>
+          <p class="t-num">24 <span style="font:600 16px/1 'Manrope';color:var(--muted)">дня</span></p>
+        </div>
+        <div class="type-row">
+          <small>Цена · Unbounded 600 · 22</small>
+          <p class="t-price">250 ₽</p>
+        </div>
+      </div>
+      <div class="fam">
+        <div>
+          <b>Unbounded</b>
+          <small>Заголовки, название, цифры, цены. Широкие буквы дают узнаваемость.</small>
+        </div>
+        <div>
+          <b>Manrope</b>
+          <small>Интерфейс, кнопки, подписи. Чистый и спокойный на мелких размерах.</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Кнопки -->
+    <section class="sec" aria-labelledby="s-btn">
+      <h2 id="s-btn">Кнопки</h2>
+      <p class="lead">Золотая — главное действие. Бирюзовая — второе по важности. Стеклянная и контурная — остальное.</p>
+      <div class="btn-row">
+        <button class="bk-btn bk-btn--primary"><span data-icon="crown"></span>Оформить доступ</button>
+        <button class="bk-btn bk-btn--secondary">Продлить</button>
+      </div>
+      <div class="btn-row">
+        <button class="bk-btn bk-btn--outline">Подробнее</button>
+        <button class="bk-btn bk-btn--ghost">Отмена</button>
+        <button class="bk-btn bk-btn--outline bk-btn--sm"><span data-icon="copy"></span>Копировать</button>
+      </div>
+      <div class="btn-row">
+        <button class="bk-btn bk-btn--primary" data-demo="load"><span class="spin"></span><span data-icon="key"></span><span class="lbl">Получить ключ</span></button>
+        <button class="bk-btn bk-btn--primary" disabled>Недоступно</button>
+      </div>
+      <p class="lead">Нажмите «Получить ключ»: кнопка покажет загрузку, потом «Готово».</p>
+    </section>
+
+    <!-- 5. Иконки -->
+    <section class="sec" aria-labelledby="s-icons">
+      <h2 id="s-icons">Иконки</h2>
+      <p class="lead">Phosphor, стиль duotone (MIT). Один набор на весь продукт, одна толщина, одна сетка 256.</p>
+      <div class="icons">
+        <div class="icon-cell"><span data-icon="shield-check"></span><span>Защита</span></div>
+        <div class="icon-cell"><span data-icon="key"></span><span>Ключ</span></div>
+        <div class="icon-cell"><span data-icon="house"></span><span>Главная</span></div>
+        <div class="icon-cell"><span data-icon="tag"></span><span>Тарифы</span></div>
+        <div class="icon-cell"><span data-icon="users-three"></span><span>Друзья</span></div>
+        <div class="icon-cell"><span data-icon="lifebuoy"></span><span>Помощь</span></div>
+        <div class="icon-cell"><span data-icon="devices"></span><span>Устройства</span></div>
+        <div class="icon-cell"><span data-icon="gift"></span><span>Бонусы</span></div>
+        <div class="icon-cell"><span data-icon="bell"></span><span>Уведомления</span></div>
+        <div class="icon-cell"><span data-icon="globe"></span><span>Серверы</span></div>
+        <div class="icon-cell"><span data-icon="lightning"></span><span>Скорость</span></div>
+        <div class="icon-cell"><span data-icon="fingerprint"></span><span>Доступ</span></div>
+        <div class="icon-cell"><span data-icon="chat"></span><span>Поддержка</span></div>
+        <div class="icon-cell"><span data-icon="star"></span><span>Рейтинг</span></div>
+        <div class="icon-cell"><span data-icon="speaker-high"></span><span>Звук вкл.</span></div>
+        <div class="icon-cell"><span data-icon="speaker-slash"></span><span>Звук выкл.</span></div>
+      </div>
+    </section>
+
+    <!-- 6. Карточки и тарифы -->
+    <section class="sec" aria-labelledby="s-cards">
+      <h2 id="s-cards">Карточки подписки и тарифов</h2>
+      <p class="lead">Пример данных, не реальная подписка. В приложении цифры приходят с сервера.</p>
+
+      <div class="card">
+        <div class="t-cap">Подписка · пример</div>
+        <p class="t-num" style="margin-top:8px">24 <span style="font:600 16px/1 'Manrope';color:var(--muted)">дня осталось</span></p>
+        <div class="motion" style="margin-top:12px">
+          <div><span>Устройства</span><b>2 из 3</b></div>
+          <div><span>Свободно</span><b>1</b></div>
+        </div>
+      </div>
+
+      <div class="tariffs">
+        <article class="tariff">
+          <div class="t-head"><b>1 месяц</b><small>30 дней</small></div>
+          <div class="t-line"><span class="t-meta">Два устройства включены</span><span class="t-price">100 ₽</span></div>
+          <ul class="t-feat">
+            <li><span data-icon="check-circle"></span>Два устройства в подписке</li>
+            <li><span data-icon="check-circle"></span>Ключ и QR-код</li>
+          </ul>
+        </article>
+
+        <article class="tariff tariff--hit">
+          <span class="tag">Выгодно</span>
+          <div class="t-head"><b>3 месяца</b><small>90 дней</small></div>
+          <div class="t-line"><span class="t-meta">Ниже цена за месяц</span><span class="t-price">250 ₽</span></div>
+          <ul class="t-feat">
+            <li><span data-icon="check-circle"></span>Два устройства в подписке</li>
+            <li><span data-icon="check-circle"></span>Дополнительные устройства по отдельной плате</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="card">
+        <div class="t-cap">Устройства в подписке</div>
+        <div class="devices" style="margin-top:10px">
+          <button class="dev-chip on"><span data-icon="devices"></span>iPhone</button>
+          <button class="dev-chip on"><span data-icon="devices"></span>Ноутбук</button>
+          <button class="dev-chip"><span data-icon="devices"></span>Android</button>
+        </div>
+      </div>
+
+      <div class="row-tariff">
+        <div><b>6 месяцев</b><small>Выбор: 3 устройства</small></div>
+        <div class="t-price">450 ₽<small>75 ₽ в месяц</small></div>
+      </div>
+    </section>
+
+    <!-- 7. Переключатели -->
+    <section class="sec" aria-labelledby="s-switch">
+      <h2 id="s-switch">Переключатели</h2>
+      <p class="lead">Ровные состояния: включено и выключено, с фокусом с клавиатуры.</p>
+      <div class="card" style="display:grid;gap:14px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+          <span>Автоподключение</span>
+          <button class="switch" role="switch" aria-checked="true" aria-label="Автоподключение"><i></i></button>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+          <span>Уведомления</span>
+          <button class="switch" role="switch" aria-checked="false" aria-label="Уведомления"><i></i></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Нижняя навигация -->
+    <section class="sec" aria-labelledby="s-nav">
+      <h2 id="s-nav">Нижняя навигация</h2>
+      <p class="lead">Четыре раздела. Индикатор переезжает, иконка поднимается, подпись светлеет.</p>
+      <nav class="bk-nav" aria-label="Разделы">
+        <button class="on" type="button"><span data-icon="house"></span>Главная</button>
+        <button type="button"><span data-icon="tag"></span>Тарифы</button>
+        <button type="button"><span data-icon="users-three"></span>Друзья</button>
+        <button type="button"><span data-icon="lifebuoy"></span>Помощь</button>
+        <i class="ind" aria-hidden="true"></i>
+      </nav>
+    </section>
+
+    <!-- 9. Модальное окно -->
+    <section class="sec" aria-labelledby="s-sheet">
+      <h2 id="s-sheet">Модальное окно</h2>
+      <p class="lead">Выезжает снизу, закрывается по фону или кнопке.</p>
+      <div>
+        <button class="bk-btn bk-btn--outline" data-open-sheet>Открыть окно</button>
+      </div>
+    </section>
+
+    <!-- 10. Состояния -->
+    <section class="sec" aria-labelledby="s-states">
+      <h2 id="s-states">Состояния</h2>
+      <p class="lead">Загрузка, успех, ошибка и пустой экран. Каждый говорит, что делать дальше.</p>
+      <div class="states">
+        <div class="state state--ok">
+          <span data-icon="check-circle"></span>
+          <b>Подписка активна</b>
+          <small>Ключ готов. Добавьте его в Happ или INCY.</small>
+        </div>
+        <div class="state state--err">
+          <span data-icon="warning-circle"></span>
+          <b>Не удалось загрузить</b>
+          <small>Проверьте соединение и попробуйте ещё раз.</small>
+          <button class="bk-btn bk-btn--outline bk-btn--sm" type="button">Повторить</button>
+        </div>
+        <div class="state state--empty">
+          <span data-icon="devices"></span>
+          <b>Устройств пока нет</b>
+          <small>Подключите первое устройство по ключу.</small>
+        </div>
+        <div class="state">
+          <div class="ring-load" role="status" aria-label="Загрузка"></div>
+          <div class="skel" aria-hidden="true"><span></span><span></span><span></span></div>
+          <small>Загрузка данных</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. Уведомления -->
+    <section class="sec" aria-labelledby="s-toast">
+      <h2 id="s-toast">Уведомления</h2>
+      <p class="lead">Короткие сообщения внизу экрана. Исчезают сами.</p>
+      <div class="btn-row">
+        <button class="bk-btn bk-btn--secondary bk-btn--sm" data-toast="Ключ добавлен в Happ" data-kind="ok">Успех</button>
+        <button class="bk-btn bk-btn--outline bk-btn--sm" data-toast="Лимит устройств исчерпан" data-kind="err">Ошибка</button>
+      </div>
+    </section>
+
+    <!-- 12. Движение -->
+    <section class="sec" aria-labelledby="s-motion">
+      <h2 id="s-motion">Движение</h2>
+      <p class="lead">Длительности по характеру действия. При «Уменьшить движение» всё отключается.</p>
+      <div class="motion">
+        <div><span>Нажатие кнопки</span><b>180–250 мс</b></div>
+        <div><span>Смена вкладки</span><b>300–450 мс</b></div>
+        <div><span>Появление карточек</span><b>400–600 мс</b></div>
+        <div><span>Кривая</span><b>cubic-bezier(.16, 1, .3, 1)</b></div>
+      </div>
+    </section>
+
+    <footer class="sec" style="color:var(--muted);font-size:12px;line-height:1.6">
+      <div>Иконки: Phosphor Icons, MIT.</div>
+      <div>Шрифты: Unbounded и Manrope, SIL Open Font License.</div>
+    </footer>
+
+  </main>
+
+  <div class="bk-sheet" id="sheet" hidden>
+    <div class="bk-sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+      <h3 id="sheet-title">Удалить устройство?</h3>
+      <p>iPhone 15 освободит слот. Остальные устройства не изменятся.</p>
+      <div class="btn-row">
+        <button class="bk-btn bk-btn--primary" data-close-sheet>Оставить</button>
+        <button class="bk-btn bk-btn--outline" data-close-sheet>Удалить устройство</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="bk-toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

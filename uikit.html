@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#060809" />
+  <title>RAHATOVSKI — UI KIT</title>
+  <link rel="stylesheet" href="assets/uikit.css" />
+  <script src="assets/uikit.js" defer></script>
+</head>
+<body>
+  <!-- Иконки: единая сетка 24, штрих 2, скругления — геометрия Lucide (ISC) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="uGold" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#f9f0dd"/><stop offset=".5" stop-color="#dcc199"/><stop offset="1" stop-color="#a8834e"/>
+      </linearGradient>
+    </defs>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-life" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m9.17 14.83-4.24 4.24"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-loader" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></symbol>
+    <symbol id="i-crown" viewBox="0 0 24 24"><path d="M11.56 3.27a.5.5 0 0 1 .88 0l2.95 5.6a1 1 0 0 0 1.52.3L21.18 5.5a.5.5 0 0 1 .8.52l-2.83 10.25a1 1 0 0 1-.96.73H5.81a1 1 0 0 1-.96-.73L2.02 6.02a.5.5 0 0 1 .8-.52l4.27 3.67a1 1 0 0 0 1.52-.3z"/><path d="M5 21h14"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.36a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.64 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.64 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.64a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.36 9v.09a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"/></symbol>
+  </svg>
+
+  <header class="kit-header">
+    <div class="kit-brand">
+      <svg class="kit-logo"><use href="#i-shield"/></svg>
+      <div><b>RAHATOVSKI</b><small>UI KIT · DESIGN SYSTEM</small></div>
+    </div>
+    <span class="kit-version">v1</span>
+  </header>
+
+  <main class="kit-main">
+
+    <section class="kit-section">
+      <h2>Токены</h2>
+      <p class="kit-lead">Палитра, радиусы, тени и тайминги — основа всех компонентов.</p>
+      <div class="tokens" id="tokens"></div>
+    </section>
+
+    <section class="kit-section">
+      <h2>Кнопки</h2>
+      <p class="kit-lead">Ни одна кнопка не похожа на дефолтную HTML: своя геометрия, свет и состояния.</p>
+
+      <div class="kit-row">
+        <button class="r-btn r-btn--primary">Оформить доступ</button>
+        <button class="r-btn r-btn--secondary">Продлить</button>
+        <button class="r-btn r-btn--outline">Подробнее</button>
+        <button class="r-btn r-btn--ghost">Отмена</button>
+        <button class="r-btn r-btn--danger">Удалить</button>
+      </div>
+
+      <div class="kit-row">
+        <button class="r-btn r-btn--primary r-btn--sm">Small</button>
+        <button class="r-btn r-btn--primary r-btn--md">Medium</button>
+        <button class="r-btn r-btn--primary r-btn--lg">Large 54</button>
+        <button class="r-icon" aria-label="Копировать"><svg class="i"><use href="#i-copy"/></svg></button>
+        <button class="r-icon r-icon--teal" aria-label="Добавить"><svg class="i"><use href="#i-plus"/></svg></button>
+      </div>
+
+      <div class="kit-row" id="stateRow">
+        <button class="r-btn r-btn--primary" data-demo="loading"><svg class="i"><use href="#i-crown"/></svg> Нажми: загрузка</button>
+        <button class="r-btn r-btn--secondary" data-demo="success"><svg class="i"><use href="#i-check"/></svg> Нажми: успех</button>
+        <button class="r-btn r-btn--primary" disabled>Отключена</button>
+      </div>
+    </section>
+
+    <section class="kit-section">
+      <h2>Иконки</h2>
+      <p class="kit-lead">Одна библиотека, сетка 24, штрих 2, скруглённые концы — Lucide (ISC).</p>
+      <div class="icons" id="icons"></div>
+    </section>
+
+    <section class="kit-section">
+      <h2>Карточки</h2>
+      <div class="cards">
+        <article class="r-card r-card--sub">
+          <div class="r-card-head"><span class="r-label">ПОДПИСКА</span><span class="r-tag r-tag--ok">Активна</span></div>
+          <div class="r-sub">
+            <div><b class="r-big">24</b><span>дня</span></div>
+            <div class="r-sub-meta"><small>ДО ОКОНЧАНИЯ</small><b>12.06.2026</b></div>
+          </div>
+          <div class="r-progress"><i style="--p:72%"></i></div>
+          <div class="r-grid3">
+            <div><small>УСТРОЙСТВА</small><b>2 / 3</b></div>
+            <div><small>СВОБОДНО</small><b>1</b></div>
+            <div><small>ПЛАН</small><b>3 мес</b></div>
+          </div>
+        </article>
+
+        <article class="r-card">
+          <div class="r-card-head"><span class="r-label">ТАРИФ</span><span class="r-tag">Выгодно</span></div>
+          <div class="r-plan-head"><b>6 месяцев</b><span>450 ₽</span></div>
+          <p class="r-muted">75 ₽ / мес · до 3 устройств</p>
+        </article>
+
+        <article class="r-card r-device">
+          <span class="r-icon-box"><svg class="i"><use href="#i-phone"/></svg></span>
+          <div class="r-device-main"><b>iPhone 15</b><small>iOS · с 01.05.2026 · слот 1</small></div>
+          <button class="r-icon r-icon--danger" aria-label="Удалить"><svg class="i"><use href="#i-x"/></svg></button>
+        </article>
+
+        <article class="r-card r-stats">
+          <div><b>3</b><small>Приглашено</small></div>
+          <div><b>2</b><small>Подтверждено</small></div>
+          <div><b>14</b><small>Бонусных дней</small></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="kit-section">
+      <h2>Переключатели и ползунки</h2>
+      <div class="kit-row">
+        <button class="r-switch on" data-switch><i></i><span>Kill Switch</span></button>
+        <button class="r-switch" data-switch><i></i><span>Блокировка рекламы</span></button>
+      </div>
+      <div class="kit-row">
+        <div class="r-seg" id="seg">
+          <button class="is-active">1 мес</button><button>3 мес</button><button>6 мес</button><button>12 мес</button>
+        </div>
+      </div>
+      <div class="r-slider">
+        <div class="r-slider-head"><span>Устройства</span><b id="sliderVal">3</b></div>
+        <input type="range" min="1" max="10" step="1" value="3" id="slider"/>
+      </div>
+    </section>
+
+    <section class="kit-section">
+      <h2>Нижняя навигация</h2>
+      <p class="kit-lead">Индикатор переезжает, иконка поднимается, подпись усиливается.</p>
+      <div class="nav-demo">
+        <div class="r-nav" id="nav">
+          <button class="is-active" data-nav="0"><svg class="i"><use href="#i-shield"/></svg><span>Главная</span></button>
+          <button data-nav="1"><svg class="i"><use href="#i-layers"/></svg><span>Тарифы</span></button>
+          <button data-nav="2"><svg class="i"><use href="#i-users"/></svg><span>Друзья</span></button>
+          <button data-nav="3"><svg class="i"><use href="#i-life"/></svg><span>Помощь</span></button>
+          <i class="r-nav-indicator" id="navInd"></i>
+        </div>
+      </div>
+    </section>
+
+    <section class="kit-section">
+      <h2>Состояния</h2>
+      <div class="cards">
+        <article class="r-card r-skel">
+          <span></span><span></span><span></span>
+        </article>
+        <article class="r-card r-error">
+          <svg class="i"><use href="#i-alert"/></svg>
+          <div><b>Не удалось загрузить</b><small>Проверьте соединение и попробуйте снова.</small></div>
+          <button class="r-btn r-btn--outline r-btn--sm" id="retry">Повторить</button>
+        </article>
+        <article class="r-card r-empty">
+          <svg class="i"><use href="#i-gift"/></svg>
+          <b>Пока пусто</b>
+          <small>Здесь появятся ваши устройства.</small>
+        </article>
+      </div>
+    </section>
+
+    <section class="kit-section">
+      <h2>Анимации</h2>
+      <div class="kit-row">
+        <button class="r-btn r-btn--secondary" data-anim="fade">Fade</button>
+        <button class="r-btn r-btn--secondary" data-anim="slide">Slide</button>
+        <button class="r-btn r-btn--secondary" data-anim="pulse">Pulse</button>
+      </div>
+      <div class="anim-box" id="animBox"></div>
+    </section>
+
+  </main>
+
+  <footer class="kit-footer">
+    Иконки: Lucide (ISC). Компоненты: собственная система RAHATOVSKI, идеи — MagicUI / Aceternity / shadcn / 21st.
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

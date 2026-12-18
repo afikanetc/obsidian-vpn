@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <title>OBSIDIAN · варианты приветствия</title>
+  <link rel="stylesheet" href="assets/app.css" />
+  <style>
+    body { padding: calc(24px + var(--safe-t)) 14px 40px; }
+    .variants { max-width: 430px; margin: 0 auto; display: grid; gap: 16px; }
+    .variants h1 { margin: 0 0 2px; font: 700 15px/1.3 var(--display); letter-spacing: .12em; text-transform: uppercase; }
+    .variants .lead { margin: 0 0 6px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+
+    .demo {
+      position: relative; overflow: hidden; padding: 16px 16px 18px;
+      border: 1px solid var(--line); border-radius: var(--r-card);
+      background: linear-gradient(180deg, var(--surface-2), var(--surface));
+      box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, .05);
+    }
+    .demo-tag {
+      margin: 0 0 12px; color: var(--dim);
+      font: 700 10px/1 var(--text-font); letter-spacing: .2em; text-transform: uppercase;
+    }
+    .hello {
+      margin: 0; color: var(--text);
+      font: 800 clamp(26px, 8.4vw, 32px)/1.08 var(--display); letter-spacing: -.045em;
+    }
+    .pillwrap { position: relative; display: inline-block; margin-top: 9px; vertical-align: top; }
+    .pill {
+      position: relative; z-index: 1; overflow: hidden; display: inline-block;
+      padding: 6px 20px; border-radius: 15px; color: var(--on-metal);
+      background: var(--metal);
+      font: 800 clamp(23px, 7.4vw, 27px)/1.14 var(--display); letter-spacing: -.04em;
+      box-shadow: 0 14px 28px -18px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 255, 255, .55);
+    }
+    .demo p.note { margin: 12px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.5; }
+
+    /* A — титан */
+    .v-a .pill::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, .75) 50%, transparent 62%);
+      transform: translateX(-135%); animation: sheen 6.5s var(--ease-std) 1s infinite;
+    }
+    @keyframes sheen { 0% { transform: translateX(-135%); } 18%, 100% { transform: translateX(135%); } }
+
+    /* B — дыхание: металл переливается, плашка дышит ореолом */
+    .v-breath .pill {
+      background: linear-gradient(100deg, #F7F9FB, #C6CCD2 34%, #8C97A3 62%, #EDF0F3 100%);
+      background-size: 230% 100%;
+      animation: drift 9s ease-in-out infinite alternate, breath 4.6s ease-in-out infinite;
+    }
+    @keyframes drift { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+    @keyframes breath {
+      0%, 100% { box-shadow: 0 14px 28px -18px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 255, 255, .55), 0 0 0 0 rgba(237, 240, 243, .3); }
+      50% { box-shadow: 0 14px 28px -18px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 255, 255, .55), 0 0 0 7px rgba(237, 240, 243, 0); }
+    }
+
+    /* B1 — поток */
+    .v-b1 .pill {
+      background: linear-gradient(100deg, #F7F9FB, #C6CCD2 30%, #8C97A3 58%, #EDF0F3 100%);
+      background-size: 280% 100%;
+      animation: flow 4.5s linear infinite alternate;
+    }
+    .v-b1 .pill::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(105deg, transparent 36%, rgba(255, 255, 255, .82) 50%, transparent 64%);
+      transform: translateX(-140%); animation: bSheen 4s var(--ease-std) .6s infinite;
+    }
+    @keyframes flow { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+    @keyframes bSheen { 0% { transform: translateX(-140%); } 22%, 100% { transform: translateX(140%); } }
+
+    /* B2 — волна */
+    .v-b2 .pillwrap { animation: floaty 3.4s ease-in-out infinite; }
+    .v-b2 .pill { background: linear-gradient(180deg, #EDF0F3, #B9C2CB 58%, #8C97A3); }
+    .v-b2 .pill::before, .v-b2 .pill::after {
+      content: ""; position: absolute; inset: -30%; pointer-events: none;
+    }
+    .v-b2 .pill::before {
+      background: linear-gradient(115deg, transparent 42%, rgba(255, 255, 255, .58) 50%, transparent 58%);
+      animation: wave 3.8s linear infinite;
+    }
+    .v-b2 .pill::after {
+      background: linear-gradient(65deg, transparent 44%, rgba(255, 255, 255, .3) 50%, transparent 56%);
+      animation: wave 6.2s linear 1.1s infinite reverse;
+    }
+    @keyframes wave { 0% { transform: translateX(-120%); } 24%, 100% { transform: translateX(120%); } }
+    @keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+
+    /* B3 — ореол */
+    .v-b3 .pill {
+      background: linear-gradient(100deg, #F7F9FB, #C6CCD2 34%, #8C97A3 62%, #EDF0F3 100%);
+      background-size: 240% 100%;
+      animation: flow 6s linear infinite alternate;
+    }
+    .v-b3 .ring {
+      position: absolute; inset: -2px; border-radius: 16px; pointer-events: none;
+      border: 1px solid rgba(237, 240, 243, .6);
+      animation: ring 3.2s var(--ease-out) infinite;
+    }
+    .v-b3 .ring:nth-of-type(2) { animation-delay: 1.6s; }
+    @keyframes ring { 0% { opacity: .7; transform: scale(.97); } 100% { opacity: 0; transform: scale(1.14); } }
+
+    /* C — кристалл */
+    .v-c .pill::after {
+      content: ""; position: absolute; inset: -45%;
+      background: radial-gradient(closest-side, rgba(255, 255, 255, .9), transparent 70%);
+      animation: spark 7s var(--ease-std) infinite;
+    }
+    .v-c .hello { animation: textGlow 7s ease-in-out infinite; }
+    @keyframes spark {
+      0% { transform: translate(-72%, -12%) scale(.35); opacity: 0; }
+      12% { opacity: .9; }
+      32% { transform: translate(72%, 12%) scale(.5); opacity: 0; }
+      100% { transform: translate(72%, 12%) scale(.5); opacity: 0; }
+    }
+    @keyframes textGlow {
+      0%, 100% { text-shadow: 0 0 0 rgba(237, 240, 243, 0); }
+      50% { text-shadow: 0 0 18px rgba(237, 240, 243, .32); }
+    }
+
+    @media (prefers-reduced-motion: reduce) { .variants * { animation: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="variants">
+    <h1>Варианты приветствия</h1>
+    <p class="lead">Шрифт с твоего скриншота: Unbounded 800 для «Добрый вечер,» и для имени в металлической плашке. Разница — только в движении.</p>
+
+    <section class="demo v-a">
+      <p class="demo-tag">A · титан</p>
+      <p class="hello">Добрый вечер,</p>
+      <span class="pillwrap"><span class="pill">Альфред</span></span>
+      <p class="note">По металлу раз в 6.5 секунды проходит блик. Самый спокойный вариант.</p>
+    </section>
+
+    <section class="demo v-breath">
+      <p class="demo-tag">B · дыхание</p>
+      <p class="hello">Добрый вечер,</p>
+      <span class="pillwrap"><span class="pill">Альфред</span></span>
+      <p class="note">Металл медленно переливается, плашка мягко дышит ореолом.</p>
+    </section>
+
+    <section class="demo v-b1">
+      <p class="demo-tag">B1 · поток</p>
+      <p class="hello">Добрый вечер,</p>
+      <span class="pillwrap"><span class="pill">Альфред</span></span>
+      <p class="note">Металл непрерывно течёт по плашке, блик пробегает раз в 4 секунды.</p>
+    </section>
+
+    <section class="demo v-b2">
+      <p class="demo-tag">B2 · волна</p>
+      <p class="hello">Добрый вечер,</p>
+      <span class="pillwrap"><span class="pill">Альфред</span></span>
+      <p class="note">Две световые волны идут навстречу, плашка еле всплывает и опускается.</p>
+    </section>
+
+    <section class="demo v-b3">
+      <p class="demo-tag">B3 · ореол</p>
+      <p class="hello">Добрый вечер,</p>
+      <span class="pillwrap">
+        <span class="ring"></span><span class="ring"></span>
+        <span class="pill">Альфред</span>
+      </span>
+      <p class="note">От плашки волной расходятся кольца, металл внутри медленно переливается.</p>
+    </section>
+
+    <section class="demo v-c">
+      <p class="demo-tag">C · кристалл</p>
+      <p class="hello">Добрый вечер,</p>
+      <span class="pillwrap"><span class="pill">Альфред</span></span>
+      <p class="note">По плашке ходит блик-искра, заголовок еле заметно подсвечивается.</p>
+    </section>
+  </div>
+</body>
+</html>

@@ -1,0 +1,344 @@
+/* OBSIDIAN — Brand Kit. Витрина дизайн-системы, без влияния на основное приложение. */
+
+@font-face { font-family: "Unbounded"; src: url("fonts/Unbounded-VF.ttf") format("truetype"); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url("fonts/Manrope-VF.ttf") format("truetype"); font-weight: 200 800; font-display: swap; }
+
+:root {
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --ease-std: cubic-bezier(.4, 0, .2, 1);
+  --ease-emph: cubic-bezier(.16, 1, .3, 1);
+}
+
+/* Тёмная: Black Titanium + Ice */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #080A0D;
+  --surface: #101419;
+  --surface-2: #171D24;
+  --titan: #252D36;
+  --line: rgba(174, 186, 199, .12);
+  --text: #E0E7EF;
+  --muted: #AEBAC7;
+  --dim: #5A6672;
+  --gold: #8EDCFF;
+  --gold-grad: linear-gradient(180deg, #F2F7FB 0%, #AEBAC7 62%, #5E6B78 100%);
+  --teal: #252D36;
+  --teal-hi: #8EDCFF;
+  --ok: #7FDCB8;
+  --danger: #E0695E;
+  --shadow: 0 24px 48px -24px rgba(0, 0, 0, .8);
+}
+
+/* Светлая: приглушённый титан, тот же Ice-акцент */
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #EDF0F4;
+  --surface: #FFFFFF;
+  --surface-2: #E2E7ED;
+  --titan: #252D36;
+  --line: rgba(37, 45, 54, .14);
+  --text: #101419;
+  --muted: #5B6672;
+  --dim: #8A95A1;
+  --gold: #1E7FB8;
+  --gold-grad: linear-gradient(180deg, #3A4754 0%, #171D24 70%);
+  --teal: #252D36;
+  --teal-hi: #1E7FB8;
+  --ok: #1E9E8C;
+  --danger: #C2453B;
+  --shadow: 0 16px 34px -20px rgba(20, 30, 40, .3);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Manrope", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color .45s var(--ease-std), color .45s var(--ease-std);
+}
+
+/* ── шапка ─────────────────────────────────────────── */
+.bk-top {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 16px;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.bk-brand { display: flex; align-items: center; gap: 10px; }
+.bk-brand img { border-radius: 11px; }
+.bk-brand b { display: block; font: 700 14px/1.1 "Unbounded"; letter-spacing: .12em; }
+.bk-brand small { display: block; margin-top: 3px; font: 600 10px/1 "Manrope"; color: var(--muted); letter-spacing: .04em; }
+
+.seg { display: inline-flex; padding: 3px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line); }
+.seg button {
+  appearance: none; border: 0; cursor: pointer; background: transparent; color: var(--muted);
+  display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 11px; border-radius: 9px;
+  font: 700 12px/1 "Manrope";
+  transition: background-color .3s var(--ease-std), color .3s var(--ease-std), transform .22s var(--ease-out);
+}
+.seg button:active { transform: scale(.96); }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--text); box-shadow: 0 4px 12px -6px rgba(0,0,0,.4); }
+.seg button[aria-pressed="true"] .ic { color: var(--gold); }
+.seg .ic { --ic: 15px; }
+
+/* ── каркас ────────────────────────────────────────── */
+.bk { max-width: 460px; margin: 0 auto; padding: 18px 16px 120px; display: grid; gap: 34px; }
+.sec { display: grid; gap: 12px; }
+.sec > h2 { margin: 0; font: 600 21px/1.2 "Unbounded"; letter-spacing: -.02em; }
+.lead { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+
+.ic { width: var(--ic, 22px); height: var(--ic, 22px); flex: none; display: inline-block; }
+
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+  box-shadow: var(--shadow); padding: 16px;
+}
+
+/* ── 1. логотип ────────────────────────────────────── */
+.logos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.logo-card {
+  display: grid; place-items: center; gap: 10px; min-height: 164px; padding: 16px 12px;
+  text-align: center; border-radius: 20px; background: var(--surface); border: 1px solid var(--line);
+}
+.logo-card small { color: var(--muted); font-size: 11px; line-height: 1.45; }
+.logo-card--slot { border: 1.5px dashed var(--line); background: transparent; box-shadow: none; }
+.logo-card--slot .ic { --ic: 28px; color: var(--muted); }
+
+.word {
+  font: 700 19px/1 "Unbounded"; letter-spacing: .16em;
+  background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.emblem { width: 76px; height: 76px; border-radius: 22px; }
+.mono {
+  width: 66px; height: 66px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--gold-grad); color: #14110A; font: 700 26px/1 "Unbounded";
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 10px 24px -12px rgba(176,141,87,.7);
+}
+.lockup { display: flex; align-items: center; gap: 14px; }
+.lockup img { width: 52px; height: 52px; border-radius: 15px; }
+.lockup b { display: block; font: 700 19px/1 "Unbounded"; letter-spacing: .16em; background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lockup small { display: block; margin-top: 7px; font: 700 10px/1 "Manrope"; letter-spacing: .3em; color: var(--muted); }
+
+/* ── 2. палитра ────────────────────────────────────── */
+.split { display: flex; height: 46px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); }
+.split i { display: grid; place-items: center; font: 700 12px/1 "Manrope"; font-style: normal; color: #EDE7DC; }
+.split .p65 { flex: 65; background: #090B0D; }
+.split .p20 { flex: 20; background: #0F5C63; }
+.split .p10 { flex: 10; background: #B08D57; color: #14110A; }
+.split .p5 { flex: 5; background: #F0EEE9; }
+.split-legend { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; font-size: 12px; color: var(--muted); }
+.split-legend b { color: var(--text); }
+.chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.chip { height: 60px; border-radius: 14px; border: 1px solid var(--line); padding: 7px; display: flex; align-items: flex-end; font: 700 10px/1.2 "Manrope"; }
+
+/* ── 3. типографика ────────────────────────────────── */
+.type-row { display: grid; gap: 6px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.type-row:first-child { padding-top: 4px; }
+.type-row:last-child { border-bottom: 0; }
+.type-row small { color: var(--muted); font: 600 11px/1.3 "Manrope"; }
+.t-display { font: 700 38px/1.05 "Unbounded"; letter-spacing: -.03em; margin: 0; }
+.t-h1 { font: 600 26px/1.2 "Unbounded"; letter-spacing: -.02em; margin: 0; }
+.t-h2 { font: 800 20px/1.25 "Manrope"; letter-spacing: -.01em; margin: 0; }
+.t-body { font: 500 15px/1.5 "Manrope"; margin: 0; }
+.t-cap { font: 600 12px/1.4 "Manrope"; color: var(--muted); margin: 0; }
+.t-num { font: 600 34px/1.1 "Unbounded"; font-variant-numeric: tabular-nums; margin: 0; }
+.t-price { font: 600 22px/1 "Unbounded"; font-variant-numeric: tabular-nums; margin: 0; }
+.fam { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.fam > div { padding: 14px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); }
+.fam b { display: block; font-size: 13px; margin-bottom: 6px; }
+.fam small { color: var(--muted); font-size: 11px; line-height: 1.45; display: block; }
+
+/* ── 4. кнопки ─────────────────────────────────────── */
+.btn-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.bk-btn {
+  appearance: none; border: 0; cursor: pointer; position: relative;
+  height: 52px; padding: 0 22px; border-radius: 16px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  font: 700 15px/1 "Manrope"; letter-spacing: .01em;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  transition: transform .22s var(--ease-out), box-shadow .35s var(--ease-std), background-color .35s var(--ease-std), color .35s var(--ease-std), opacity .3s var(--ease-std);
+}
+.bk-btn:active { transform: scale(.97); transition-duration: .12s; }
+.bk-btn:focus-visible { outline: 2px solid var(--teal-hi); outline-offset: 3px; }
+.bk-btn--primary {
+  background: var(--gold-grad); color: #14110A;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 0 -2px 0 rgba(0,0,0,.18), 0 12px 26px -12px rgba(176,141,87,.75);
+}
+.bk-btn--secondary { background: var(--teal); color: #EAFBFC; box-shadow: 0 12px 26px -14px rgba(15,92,99,.9); }
+.bk-btn--outline { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1px var(--line); }
+.bk-btn--outline:active { background: var(--surface-2); }
+.bk-btn--ghost { background: transparent; color: var(--muted); }
+.bk-btn--sm { height: 40px; padding: 0 14px; border-radius: 12px; font-size: 13px; }
+.bk-btn:disabled { opacity: .38; cursor: default; transform: none; box-shadow: none; }
+.bk-btn .spin { display: none; width: 18px; height: 18px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: spin .8s linear infinite; }
+.bk-btn.is-loading { pointer-events: none; }
+.bk-btn.is-loading .spin { display: inline-block; }
+.bk-btn.is-loading .ic { display: none; }
+.bk-btn.is-success { background: var(--ok); color: #04110F; box-shadow: 0 12px 26px -14px rgba(63,216,192,.8); }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── 5. иконки ─────────────────────────────────────── */
+.icons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.icon-cell {
+  display: grid; justify-items: center; gap: 8px; padding: 14px 4px 11px;
+  border-radius: 16px; background: var(--surface); border: 1px solid var(--line);
+}
+.icon-cell .ic { --ic: 26px; color: var(--gold); }
+.icon-cell span:last-child { color: var(--muted); font: 600 10px/1.2 "Manrope"; text-align: center; }
+
+/* ── 6. тарифы ─────────────────────────────────────── */
+.tariffs { display: grid; gap: 14px; padding-top: 16px; }
+.tariff {
+  position: relative; display: grid; gap: 10px; padding: 18px 16px 16px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow);
+}
+.tariff--hit { border-color: color-mix(in srgb, var(--gold) 55%, transparent); }
+.tariff .tag {
+  position: absolute; top: -11px; left: 16px;
+  height: 22px; padding: 0 10px; border-radius: 999px; display: inline-flex; align-items: center;
+  background: var(--gold-grad); color: #14110A; font: 800 11px/1 "Manrope";
+  box-shadow: 0 6px 14px -6px rgba(176,141,87,.8);
+}
+.tariff .t-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.tariff .t-head b { font: 800 17px/1.2 "Manrope"; }
+.tariff .t-head small { color: var(--muted); font-size: 12px; }
+.tariff .t-line { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.tariff .t-meta { color: var(--muted); font-size: 12px; line-height: 1.45; }
+.tariff .t-feat { display: grid; gap: 6px; margin: 4px 0 2px; padding: 0; list-style: none; font-size: 13px; }
+.tariff .t-feat li { display: flex; align-items: center; gap: 8px; }
+.tariff .t-feat .ic { --ic: 16px; color: var(--teal-hi); }
+
+.row-tariff {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 14px 16px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line);
+}
+.row-tariff b { display: block; font: 800 15px/1.2 "Manrope"; }
+.row-tariff small { color: var(--muted); font-size: 12px; }
+.row-tariff .t-price { text-align: right; }
+.row-tariff .t-price small { display: block; margin-top: 4px; font: 600 11px/1 "Manrope"; color: var(--muted); }
+
+.devices { display: flex; gap: 8px; flex-wrap: wrap; }
+.dev-chip {
+  height: 36px; padding: 0 14px; border-radius: 12px; display: inline-flex; align-items: center; gap: 7px;
+  background: var(--surface-2); border: 1px solid var(--line); font: 700 13px/1 "Manrope";
+  transition: background-color .3s var(--ease-std), color .3s var(--ease-std), box-shadow .3s var(--ease-std);
+}
+.dev-chip.on { background: var(--teal); color: #EAFBFC; border-color: transparent; }
+
+/* ── 7. нижняя навигация ───────────────────────────── */
+.bk-nav {
+  position: relative; display: grid; grid-template-columns: repeat(4, 1fr); padding: 6px;
+  border-radius: 24px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow);
+}
+.bk-nav button {
+  position: relative; z-index: 1; appearance: none; border: 0; background: none; cursor: pointer;
+  display: grid; justify-items: center; gap: 5px; padding: 9px 0 8px; border-radius: 18px;
+  color: var(--muted); font: 700 11px/1 "Manrope";
+  transition: color .35s var(--ease-std);
+  -webkit-tap-highlight-color: transparent;
+}
+.bk-nav button .ic { --ic: 22px; transition: transform .4s var(--ease-emph); }
+.bk-nav button.on { color: var(--text); }
+.bk-nav button.on .ic { color: var(--gold); transform: translateY(-2px); }
+.bk-nav button:active .ic { transform: scale(.9); }
+.bk-nav .ind {
+  position: absolute; top: 6px; bottom: 6px; left: 6px; width: calc((100% - 12px) / 4);
+  border-radius: 18px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line);
+  transition: transform .5s var(--ease-emph);
+}
+.bk-nav .ind::after {
+  content: ""; position: absolute; left: 34%; right: 34%; bottom: 3px; height: 2px; border-radius: 2px; background: var(--gold-grad);
+}
+
+/* ── 8. модальное окно ─────────────────────────────── */
+.bk-sheet {
+  position: fixed; inset: 0; z-index: 30; display: grid; align-items: end;
+  background: rgba(0, 0, 0, .55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  opacity: 0; transition: opacity .38s var(--ease-std);
+}
+.bk-sheet[hidden] { display: none; }
+.bk-sheet.open { opacity: 1; }
+.bk-sheet-card {
+  margin: 0 8px calc(8px + env(safe-area-inset-bottom)); padding: 22px 18px 18px; border-radius: 26px;
+  background: var(--surface); border: 1px solid var(--line); box-shadow: 0 -20px 50px -20px rgba(0,0,0,.6);
+  transform: translateY(40px); opacity: 0;
+  transition: transform .5s var(--ease-emph), opacity .4s var(--ease-std);
+}
+.bk-sheet.open .bk-sheet-card { transform: none; opacity: 1; }
+.bk-sheet-card h3 { margin: 0 0 6px; font: 600 18px/1.25 "Unbounded"; }
+.bk-sheet-card p { margin: 0 0 16px; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.bk-sheet-card .btn-row { display: grid; grid-template-columns: 1fr; }
+
+/* ── 9. состояния ──────────────────────────────────── */
+.states { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.state { display: grid; gap: 10px; align-content: start; padding: 14px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); }
+.state b { font-size: 13px; }
+.state small { color: var(--muted); font-size: 12px; line-height: 1.45; }
+.state .ic { --ic: 26px; }
+.state--ok .ic { color: var(--ok); }
+.state--err .ic { color: var(--danger); }
+.state--empty .ic { color: var(--muted); }
+.skel { display: grid; gap: 8px; }
+.skel span { position: relative; overflow: hidden; display: block; height: 12px; border-radius: 6px; background: var(--surface-2); }
+.skel span:nth-child(2) { width: 70%; }
+.skel span:nth-child(3) { width: 45%; }
+.skel span::after {
+  content: ""; position: absolute; inset: 0; transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.14), transparent);
+  animation: shimmer 1.6s var(--ease-std) infinite;
+}
+@keyframes shimmer { to { transform: translateX(100%); } }
+.ring-load { width: 42px; height: 42px; border-radius: 50%; border: 3px solid var(--surface-2); border-top-color: var(--gold); animation: spin 1s linear infinite; }
+
+.bk-toast {
+  position: fixed; left: 50%; bottom: calc(92px + env(safe-area-inset-bottom)); z-index: 40;
+  transform: translate(-50%, 16px) scale(.96); opacity: 0; pointer-events: none;
+  padding: 12px 16px; border-radius: 16px; max-width: calc(100% - 32px);
+  background: var(--surface-2); border: 1px solid var(--line); color: var(--text);
+  font: 600 13px/1.3 "Manrope"; box-shadow: var(--shadow);
+  transition: transform .45s var(--ease-emph), opacity .35s var(--ease-std);
+}
+.bk-toast.show { transform: translate(-50%, 0) scale(1); opacity: 1; }
+.bk-toast[data-kind="ok"] { border-color: color-mix(in srgb, var(--ok) 60%, transparent); }
+.bk-toast[data-kind="err"] { border-color: color-mix(in srgb, var(--danger) 70%, transparent); }
+
+/* ── 10. движение ──────────────────────────────────── */
+.motion { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.motion div { display: flex; justify-content: space-between; gap: 12px; padding: 11px 14px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); font-size: 13px; }
+.motion b { font-variant-numeric: tabular-nums; color: var(--gold); font-weight: 700; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+
+/* ── переключатели и опасное действие ─────────────── */
+.switch {
+  appearance: none; border: 0; cursor: pointer; position: relative; flex: none;
+  width: 48px; height: 28px; padding: 0; border-radius: 999px;
+  background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line);
+  transition: background-color .35s var(--ease-std), box-shadow .35s var(--ease-std);
+}
+.switch i {
+  position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--muted);
+  transition: transform .45s var(--ease-emph), background-color .35s var(--ease-std);
+}
+.switch[aria-checked="true"] { background: var(--teal); box-shadow: none; }
+.switch[aria-checked="true"] i { transform: translateX(20px); background: var(--gold-grad); }
+.switch:active i { width: 26px; }
+.switch[aria-checked="true"]:active i { transform: translateX(16px); }
+.switch:focus-visible { outline: 2px solid var(--teal-hi); outline-offset: 3px; }
+
+.bk-btn--danger {
+  background: color-mix(in srgb, var(--danger) 16%, transparent); color: var(--danger);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--danger) 45%, transparent);
+}
+.bk-btn--danger:focus-visible { outline-color: var(--danger); }
