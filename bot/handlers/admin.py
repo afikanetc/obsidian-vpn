@@ -33,12 +33,16 @@ log = logging.getLogger(__name__)
 
 
 @router.message(Command("admin"))
-async def cmd_admin(message: Message) -> None:
+async def cmd_admin(message: Message, bot: Bot) -> None:
     if not is_admin(message.from_user.id):
         await message.answer("Команда доступна только админу.")
         return
+    from bot.handlers.start import _clean, _remember
+
+    await _clean(bot, message)
     stats = await db.stats()
-    await message.answer(texts.ADMIN_MENU.format(**stats), reply_markup=admin_menu())
+    sent = await message.answer(texts.ADMIN_MENU.format(**stats), reply_markup=admin_menu())
+    _remember(message.chat.id, sent.message_id)
 
 
 @router.callback_query(F.data == "admin")
