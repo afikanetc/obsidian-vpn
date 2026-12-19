@@ -16,16 +16,16 @@ CHANNEL_URL = "https://t.me/+6LYQmaMye_BlZWZi"
 def main_menu(is_admin: bool = False, has_sub: bool = False, webapp_url: str = "") -> InlineKeyboardMarkup:
     kb = InlineKeyboardBuilder()
     if webapp_url:
-        kb.button(text="Открыть OBSIDIAN VPN", web_app=WebAppInfo(url=webapp_url))
+        kb.button(text="🚀 Открыть OBSIDIAN VPN", web_app=WebAppInfo(url=webapp_url))
     kb.button(
         text="💳 Продлить подписку" if has_sub else "💳 Оплатить подписку",
         callback_data="buy",
     )
-    kb.button(text="🔑 Мои ключи", callback_data="keys")
+    kb.button(text="🔒 Моя подписка", callback_data="keys")
     kb.button(text="👥 Рефералы", callback_data="ref")
     kb.button(text="🎁 Пробный период", callback_data="trial")
     kb.button(text="💬 Поддержка", callback_data="support")
-    kb.button(text="📣 OBSIDIAN КАНАЛ", url=CHANNEL_URL)
+    kb.button(text="📣 Наш канал", url=CHANNEL_URL)
     kb.button(text="ℹ️ О сервисе", callback_data="about")
     if is_admin:
         kb.button(text="🛡 Админка", callback_data="admin")
