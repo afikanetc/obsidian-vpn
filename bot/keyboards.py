@@ -16,9 +16,9 @@ CHANNEL_URL = "https://t.me/+6LYQmaMye_BlZWZi"
 def main_menu(is_admin: bool = False, has_sub: bool = False, webapp_url: str = "") -> InlineKeyboardMarkup:
     kb = InlineKeyboardBuilder()
     if webapp_url:
-        kb.button(text="Открыть", web_app=WebAppInfo(url=webapp_url))
+        kb.button(text="🌐 Открыть VPN", web_app=WebAppInfo(url=webapp_url))
     kb.button(text="📣 Наш канал", url=CHANNEL_URL)
-    kb.button(text="💬 Поддержка", callback_data="support")
+    kb.button(text="🛠 Техническая поддержка", callback_data="support")
     kb.adjust(1)
     return kb.as_markup()
 
