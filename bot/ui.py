@@ -11,7 +11,7 @@ from aiogram.types import CallbackQuery, InlineKeyboardMarkup, Message
 from bot.config import is_admin, settings
 from bot.db import db, parse_iso
 from bot.keyboards import main_menu
-from bot.texts import BRAND, DIVIDER, MAIN_STATUS_ACTIVE, MAIN_STATUS_NONE, TAGLINE
+from bot.texts import DIVIDER, MAIN_STATUS_ACTIVE, MAIN_STATUS_NONE
 
 MSK = timezone(timedelta(hours=3))
 
@@ -57,10 +57,12 @@ async def main_card(tg_id: int) -> tuple[str, InlineKeyboardMarkup]:
         status = MAIN_STATUS_NONE
 
     text = (
-        f"{BRAND}\n"
-        f"{TAGLINE}\n"
+        "🔥 <b>OBSIDIAN VPN</b>\n\n"
+        "📊 Скорость без компромиссов\n"
+        "😈 Защита и конфиденциальность\n"
+        "🥰 Свобода доступа без границ\n\n"
         f"{DIVIDER}\n\n"
-        f"👤 {name}\n"
+        f"👤 <b>{name}</b>\n"
         f"{status}\n\n"
         f"{DIVIDER}\n"
         "Выбери действие 👇"
