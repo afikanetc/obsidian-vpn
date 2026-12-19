@@ -17,7 +17,11 @@ from bot.ui import edit, main_card
 router = Router(name="start")
 log = logging.getLogger(__name__)
 
-WELCOME_PHOTO = Path(__file__).resolve().parent.parent.parent / "assets" / "welcome.jpg"
+_ASSETS = Path(__file__).resolve().parent.parent.parent / "assets"
+WELCOME_PHOTO = next(
+    (p for p in (_ASSETS / "welcome.png", _ASSETS / "welcome.jpg") if p.is_file()),
+    _ASSETS / "welcome.png",
+)
 
 
 async def register(message: Message, payload: str | None = None) -> bool:
